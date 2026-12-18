@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { profile } from '../../data/profile';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categories = ['All', 'Soft Robotics', 'CAD', 'Mechatronics', 'Software'] as const;
+---
+
+<BaseLayout
+  title={`Projects — ${profile.name}`}
+  description="Robotics engineering builds, CAD designs, soft robotics prototypes, and software repositories."
+  currentPath="/projects"
+>
+  <section class="bg-spec-grid border-b border-border-light dark:border-border-dark">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-light dark:text-accent-dark">
+        ARCHIVE // ENGINEERING BUILDS
+      </p>
+      <h1 class="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl dark:text-gray-50">
+        All Robotics Projects
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+        Each build is documented as a concise engineering spec sheet with design constraints, iteration logs, GitHub repositories, and interactive 3D CAD previews where available.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter-btn={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
+                idx === 0
+                  ? 'border-accent-light bg-accent-light text-white dark:border-accent-dark dark:bg-accent-dark dark:text-gray-950'
+                  : 'border-border-light bg-surface-light text-gray-700 hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-surface-dark dark:text-gray-300 dark:hover:border-accent-dark dark:hover:text-accent-dark',
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+      <span class="font-mono text-xs text-gray-500 dark:text-gray-400" data-filter-count>
+        Showing {projects.length} of {projects.length}
+      </span>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('[data-filter-btn]');
+    const cards = document.querySelectorAll('[data-project-card]');
+    const countEl = document.querySelector('[data-filter-count]');
+    const total = cards.length;
+
+    const activeClasses = [
+      'border-accent-light',
+      'bg-accent-light',
+      'text-white',
+      'dark:border-accent-dark',
+      'dark:bg-accent-dark',
+      'dark:text-gray-950',
+    ];
+    const inactiveClasses = [
+      'border-border-light',
+      'bg-surface-light',
+      'text-gray-700',
+      'dark:border-border-dark',
+      'dark:bg-surface-dark',
+      'dark:text-gray-300',
+    ];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter-btn');
+        buttons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', String(isCurrent));
+          activeClasses.forEach((c) => b.classList.toggle(c, isCurrent));
+          inactiveClasses.forEach((c) => b.classList.toggle(c, !isCurrent));
+        });
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const cats = (card.getAttribute('data-categories') || '').split(',');
+          const show = selected === 'All' || cats.includes(selected);
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visible} of ${total}`;
+        }
+      });
+    });
+  })();
+</script>

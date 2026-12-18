@@ -1,0 +1,150 @@
+%-------------------------
+% Nguyen Anh Duc — Robotics Engineering Resume (Overleaf-Ready)
+% Classic 1-Page ATS-Friendly Single-Column Template (Jake's Resume Style)
+% Compile with pdfLaTeX on Overleaf (no external .cls required)
+%-------------------------
+
+\documentclass[letterpaper,10.5pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.0in}
+\addtolength{\topmargin}{-0.55in}
+\addtolength{\textheight}{1.1in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure ATS-readable Unicode text
+\pdfgentounicode=1
+
+% Custom helper commands
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+    {\Huge \scshape \textbf{Nguyen Anh Duc}} \\ \vspace{2pt}
+    \small
+    Hanoi, Vietnam $|$
+    \href{mailto:doriaz.business@gmail.com}{\underline{doriaz.business@gmail.com}} $|$
+    \href{https://github.com/psyduck-11}{\underline{github.com/psyduck-11}} $|$
+    \href{https://www.linkedin.com/in/doriaz/}{\underline{linkedin.com/in/doriaz}} $|$
+    \href{https://psyduck-11.github.io}{\underline{psyduck-11.github.io}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {VNU University of Engineering and Technology (VNU-UET)}{Hanoi, Vietnam}
+      % EDIT HERE: Replace [X.XX / 4.00] with your current GPA
+      {B.S. in Robotics Engineering (Sophomore) $\cdot$ GPA: 3.46 / 4.00}{Expected May 2029}
+  \resumeSubHeadingListEnd
+  \vspace{-4pt}
+  \small{\textbf{Relevant Coursework:} Introduction to Robotics \& Mechatronics, Engineering Graphics \& Parametric CAD, Statics \& Dynamics, Python Programming for Engineers, Linear Algebra \& Multivariable Calculus.}
+
+%-----------RESEARCH EXPERIENCE-----------
+\section{Research Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Undergraduate Research Assistant — Soft Robotics Research Group}{2026 -- Present}
+      % EDIT HERE: Replace [Prof. Name] and optionally link to your advisor's faculty profile
+      {VNU University of Engineering and Technology $\cdot$ Advisor: \href{https://fet.uet.vnu.edu.vn/2024/07/18/nguyen-quang-dinh/}{\underline{Dr. Nguyen Quang Dinh}}}{Hanoi, Vietnam}
+      \resumeItemListStart
+        \resumeItem{Researching and designing a compliant \textbf{soft robotic hand} utilizing a \textbf{crossed-linkage mechanism} to achieve smooth flexion kinematics and adaptive grasping of irregular objects.}
+        \resumeItem{Modeling parametric finger and linkage assemblies in \textbf{SolidWorks} and \textbf{Fusion 360}, iterating joint geometry, clearances, and tolerance stack-ups for desktop 3D printing and compliant prototyping (TPU / elastomers).}
+        \resumeItem{Building modular single-finger test prototypes and documenting mechanical trade-offs relative to prior tendon-driven architectures.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL PROJECTS-----------
+\section{Technical Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      % EDIT HERE: Append your exact repo name after psyduck-11/
+      {\textbf{Robotic Hand (v1) — Tendon-Driven Prototype} $|$ \emph{SolidWorks, Fusion 360, Servos, Arduino/ESP32, 3D Printing}}{\href{https://github.com/psyduck-11/ESP32_HandRobot_Inmoov}{\underline{GitHub}} $\cdot$ 2025 -- 2026}
+      \resumeItemListStart
+        \resumeItem{Designed and 3D-printed an articulated \textbf{tendon/cable-driven robotic hand}, modeling multi-joint finger segments, internal tendon routing channels, and servo mounts in SolidWorks and Fusion 360.}
+        \resumeItem{Integrated servo actuation with microcontroller control (\textbf{Arduino / ESP32}) to execute multi-finger grasping sequences, publishing project files and source code publicly on GitHub.}
+        \resumeItem{Evaluated cable friction, slack, and rigid-joint compliance limitations---directly motivating current crossed-linkage soft robotic hand research.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Microduck — Compact Bipedal Robot} $|$ \emph{SolidWorks, Fusion 360, Python, Micro-Actuators, 3D Printing}}{2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Developing a compact bipedal robot as an independent mechatronics side project focused on tight-packaging CAD assembly, component layout, and serviceable 3D-printed structural parts.}
+        \resumeItem{Writing modular \textbf{Python} scripts for actuator calibration, joint-limit verification, and motion sequence prototyping to connect mechanical design with software control.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.0in, label={}]
+    \small{\item{
+      \textbf{CAD \& Fabrication:} SolidWorks, Fusion 360, Parametric Modeling, 3D Printing (PLA / TPU), Rapid Prototyping, Tolerance \& Assembly Design \\
+      \textbf{Robotics \& Mechatronics:} Soft Robotics, Crossed-Linkage Mechanisms, Tendon-Driven Actuation, Servos, Arduino / ESP32 Prototyping, Bench Testing \\
+      \textbf{Programming \& Tools:} Python (PCEP \& PCAP Certified), Git, GitHub, Hardware Test Scripting \\
+      \textbf{Languages:} Vietnamese (Native), English (Professional Working Proficiency)
+    }}
+  \end{itemize}
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \begin{itemize}[leftmargin=0.0in, label={}]
+    \small{\item{
+      \textbf{PCAP — Certified Associate in Python Programming}, Coursera / Python Institute (\href{https://coursera.org/share/d154c07842e83abce3cc75ae3fc8e90e}{\underline{Verify}}) --- Object-oriented programming, modules and packages, exception handling, and structured Python design. \\
+      \textbf{PCEP — Certified Entry-Level Python Programmer}, Coursera / Python Institute (\href{https://coursera.org/share/c083d44348afb2dd02d50ef1450e8603}{\underline{Verify}}) --- Core Python syntax, data structures, control flow, functions, and algorithmic problem solving.
+    }}
+  \end{itemize}
+
+\end{document}

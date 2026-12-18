@@ -1,0 +1,497 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categories = ['All', 'Soft Robotics', 'CAD', 'Mechatronics', 'Software'] as const;
+---
+
+<BaseLayout currentPath="/">
+  <!-- 01 // HERO -->
+  <section class="bg-spec-grid border-b border-border-light dark:border-border-dark">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="mb-5 flex flex-wrap items-center gap-3">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-light dark:text-accent-dark">
+              01 // PROFILE
+            </span>
+            {
+              profile.availability.active && (
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-medium text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  {profile.availability.label}
+                </span>
+              )
+            }
+          </div>
+
+          <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-gray-50">
+            {profile.name}
+          </h1>
+          <p class="mt-2 font-mono text-sm font-medium text-accent-light dark:text-accent-dark">
+            {profile.role} · {profile.university.name}
+          </p>
+
+          <p class="mt-5 max-w-2xl text-lg font-medium leading-snug text-gray-800 dark:text-gray-200">
+            {profile.headline}
+          </p>
+          <p class="mt-3 max-w-2xl text-base leading-relaxed text-gray-600 dark:text-gray-400">
+            {profile.bio}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-lg bg-accent-light px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-800 dark:bg-accent-dark dark:text-gray-950 dark:hover:bg-blue-300"
+            >
+              Explore Projects
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg border border-border-light bg-surface-light px-4 py-2.5 text-sm font-medium text-gray-800 transition-colors hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-surface-dark dark:text-gray-200 dark:hover:border-accent-dark dark:hover:text-accent-dark"
+            >
+              GitHub
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+
+            {
+              profile.links.resumeUrl ? (
+                <a
+                  href={profile.links.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-lg border border-border-light bg-surface-light px-4 py-2.5 text-sm font-medium text-gray-800 transition-colors hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-surface-dark dark:text-gray-200 dark:hover:border-accent-dark dark:hover:text-accent-dark"
+                >
+                  Resume PDF
+                </a>
+              ) : (
+                <a
+                  href="#contact"
+                  class="inline-flex items-center gap-2 rounded-lg border border-border-light bg-surface-light px-4 py-2.5 text-sm font-medium text-gray-800 transition-colors hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-surface-dark dark:text-gray-200 dark:hover:border-accent-dark dark:hover:text-accent-dark"
+                >
+                  Get in Touch
+                </a>
+              )
+            }
+          </div>
+        </div>
+
+        <!-- Engineer Quick Spec Card -->
+        <aside class="lg:col-span-5">
+          <div class="rounded-xl border border-border-light bg-surface-light/95 p-6 shadow-sm backdrop-blur-sm dark:border-border-dark dark:bg-surface-dark/95">
+            <div class="mb-4 flex items-center justify-between border-b border-border-light pb-3 dark:border-border-dark">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-900 dark:text-gray-100">
+                ENGINEER SPEC SHEET
+              </span>
+              <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400">
+                REV 2026.1
+              </span>
+            </div>
+
+            <dl class="divide-y divide-border-light/70 dark:divide-border-dark/70">
+              {
+                profile.quickSpecs.map((item) => (
+                  <div class="flex items-baseline justify-between gap-4 py-2.5 text-xs">
+                    <dt class="shrink-0 font-mono text-[11px] text-gray-500 dark:text-gray-400">
+                      {item.label}
+                    </dt>
+                    <dd class="text-right font-medium text-gray-900 dark:text-gray-100">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 // PROJECTS -->
+  <section id="projects" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-light dark:text-accent-dark">
+          02 // PROJECTS
+        </p>
+        <h2 class="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-50">
+          Selected Robotics Builds
+        </h2>
+      </div>
+      <a
+        href="/projects"
+        class="font-mono text-xs font-medium text-accent-light hover:underline dark:text-accent-dark"
+      >
+        View full archive ({projects.length}) &rarr;
+      </a>
+    </div>
+
+    <!-- Category filter bar -->
+    <div
+      class="mt-6 flex flex-wrap items-center justify-between gap-3"
+      data-filter-bar
+    >
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter-btn={cat}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
+                idx === 0
+                  ? 'border-accent-light bg-accent-light text-white dark:border-accent-dark dark:bg-accent-dark dark:text-gray-950'
+                  : 'border-border-light bg-surface-light text-gray-700 hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-surface-dark dark:text-gray-300 dark:hover:border-accent-dark dark:hover:text-accent-dark',
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+      <span class="font-mono text-xs text-gray-500 dark:text-gray-400" data-filter-count>
+        Showing {projects.length} of {projects.length}
+      </span>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-project-grid>
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <!-- 03 // SKILLS & CREDENTIALS -->
+  <section
+    id="skills"
+    class="border-y border-border-light bg-surface-light/60 dark:border-border-dark dark:bg-surface-dark/40"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-light dark:text-accent-dark">
+        03 // SKILLS &amp; CREDENTIALS
+      </p>
+      <h2 class="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-50">
+        Technical Toolkit &amp; Certifications
+      </h2>
+
+      <!-- 3-Column Skill Matrix -->
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          profile.skillGroups.map((group) => (
+            <div class="rounded-xl border border-border-light bg-surface-light p-6 dark:border-border-dark dark:bg-surface-dark">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
+                {group.code}
+              </p>
+              <h3 class="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">
+                {group.title}
+              </h3>
+              <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                {group.items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-light/70 dark:bg-accent-dark/70" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Certifications -->
+      <div class="mt-10">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">
+          Verified Python Credentials
+        </h3>
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          {
+            profile.certifications.map((cert) => (
+              <div class="flex flex-col justify-between rounded-xl border border-border-light bg-surface-light p-5 dark:border-border-dark dark:bg-surface-dark">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded border border-accent-light/30 bg-accent-light/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-accent-light dark:border-accent-dark/30 dark:bg-accent-dark/10 dark:text-accent-dark">
+                      {cert.code}
+                    </span>
+                    <span class="font-mono text-xs text-gray-500 dark:text-gray-400">
+                      {cert.issuer} · {cert.date}
+                    </span>
+                  </div>
+                  <h4 class="mt-3 text-base font-semibold text-gray-900 dark:text-gray-100">
+                    {cert.name}
+                  </h4>
+                  <p class="mt-1.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                    {cert.summary}
+                  </p>
+                </div>
+                {cert.verifyUrl && (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-4 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent-light hover:underline dark:text-accent-dark"
+                  >
+                    Verify Credential &#8599;
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 // EDUCATION & ROADMAP -->
+  <section id="about" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-light dark:text-accent-dark">
+      04 // EDUCATION &amp; ROADMAP
+    </p>
+    <h2 class="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-50">
+      Academic Foundation &amp; Path to Graduation
+    </h2>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-12">
+      <!-- University & Coursework -->
+      <div class="rounded-xl border border-border-light bg-surface-light p-6 lg:col-span-5 dark:border-border-dark dark:bg-surface-dark">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
+          EDUCATION
+        </span>
+        <h3 class="mt-2 text-xl font-bold text-gray-900 dark:text-gray-100">
+          {profile.university.degree}
+        </h3>
+        <p class="mt-1 text-sm font-medium text-gray-700 dark:text-gray-300">
+          {profile.university.name} · {profile.university.location}
+        </p>
+        <p class="mt-1 font-mono text-xs text-gray-500 dark:text-gray-400">
+          {profile.university.standing} · Expected Graduation {profile.university.expectedGraduation}
+        </p>
+
+        <div class="mt-6 border-t border-border-light pt-5 dark:border-border-dark">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
+            RESEARCH LAB
+          </span>
+          <h4 class="mt-1.5 text-sm font-semibold text-gray-900 dark:text-gray-100">
+            {profile.research.role}
+          </h4>
+          <p class="mt-0.5 text-xs text-gray-700 dark:text-gray-300">
+            {profile.research.lab} · {profile.research.period}
+          </p>
+          <p class="mt-1 font-mono text-[11px] text-gray-500 dark:text-gray-400">
+            Advisor:{' '}
+            {
+              profile.research.advisorUrl ? (
+                <a
+                  href={profile.research.advisorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-accent-light hover:underline dark:text-accent-dark"
+                >
+                  {profile.research.advisor} &#8599;
+                </a>
+              ) : (
+                <span>{profile.research.advisor}</span>
+              )
+            }
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+            {profile.research.focus}
+          </p>
+        </div>
+
+        <div class="mt-6 border-t border-border-light pt-5 dark:border-border-dark">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            Relevant Coursework
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {
+              profile.coursework.map((course) => (
+                <li class="rounded-md border border-border-light bg-canvas-light px-2.5 py-1 text-xs text-gray-700 dark:border-border-dark dark:bg-canvas-dark dark:text-gray-300">
+                  {course}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3-Stage Roadmap -->
+      <div class="rounded-xl border border-border-light bg-surface-light p-6 lg:col-span-7 dark:border-border-dark dark:bg-surface-dark">
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-light dark:text-accent-dark">
+          BUILDING TOWARD GRADUATION
+        </span>
+        <div class="mt-4 space-y-5">
+          {
+            profile.roadmap.map((item) => (
+              <div
+                class:list={[
+                  'rounded-lg border p-4',
+                  item.active
+                    ? 'border-accent-light/40 bg-accent-light/[0.04] dark:border-accent-dark/40 dark:bg-accent-dark/[0.06]'
+                    : 'border-border-light bg-canvas-light/50 dark:border-border-dark dark:bg-canvas-dark/40',
+                ]}
+              >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                      {item.stage}
+                    </h3>
+                    {item.active && (
+                      <span class="rounded bg-accent-light px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white dark:bg-accent-dark dark:text-gray-950">
+                        Active
+                      </span>
+                    )}
+                  </div>
+                  <span class="font-mono text-xs text-gray-500 dark:text-gray-400">
+                    {item.period}
+                  </span>
+                </div>
+                <p class="mt-1 font-mono text-xs text-accent-light dark:text-accent-dark">
+                  {item.focus}
+                </p>
+                <ul class="mt-2.5 space-y-1 text-xs text-gray-600 dark:text-gray-400">
+                  {item.goals.map((goal) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gray-400" />
+                      <span>{goal}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 // CONTACT -->
+  <section id="contact" class="mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+    <div class="bg-spec-grid rounded-2xl border border-border-light bg-surface-light p-8 sm:p-10 dark:border-border-dark dark:bg-surface-dark">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-accent-light dark:text-accent-dark">
+        05 // CONTACT
+      </p>
+      <h2 class="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl dark:text-gray-50">
+        Interested in collaborating, research labs, or internships?
+      </h2>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+        I am actively looking for undergraduate robotics research opportunities (especially in soft robotics, compliant manipulation, or mechatronics) and engineering internships. Reach out anytime.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          id="copy-email-btn"
+          data-email={profile.links.email}
+          class="inline-flex items-center gap-2 rounded-lg bg-accent-light px-4 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-blue-800 dark:bg-accent-dark dark:text-gray-950 dark:hover:bg-blue-300"
+        >
+          <span id="copy-email-label">Copy Email ({profile.links.email})</span>
+        </button>
+
+        <a
+          href={`mailto:${profile.links.email}`}
+          class="inline-flex items-center gap-2 rounded-lg border border-border-light bg-surface-light px-4 py-2.5 font-mono text-xs font-medium text-gray-800 transition-colors hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-canvas-dark dark:text-gray-200 dark:hover:border-accent-dark dark:hover:text-accent-dark"
+        >
+          Open Mail App
+        </a>
+
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-border-light bg-surface-light px-4 py-2.5 font-mono text-xs font-medium text-gray-800 transition-colors hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-canvas-dark dark:text-gray-200 dark:hover:border-accent-dark dark:hover:text-accent-dark"
+        >
+          GitHub &#8599;
+        </a>
+
+        <a
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-border-light bg-surface-light px-4 py-2.5 font-mono text-xs font-medium text-gray-800 transition-colors hover:border-accent-light hover:text-accent-light dark:border-border-dark dark:bg-canvas-dark dark:text-gray-200 dark:hover:border-accent-dark dark:hover:text-accent-dark"
+        >
+          LinkedIn &#8599;
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    // Category filter logic
+    const buttons = document.querySelectorAll('[data-filter-btn]');
+    const cards = document.querySelectorAll('[data-project-card]');
+    const countEl = document.querySelector('[data-filter-count]');
+    const total = cards.length;
+
+    const activeClasses = [
+      'border-accent-light',
+      'bg-accent-light',
+      'text-white',
+      'dark:border-accent-dark',
+      'dark:bg-accent-dark',
+      'dark:text-gray-950',
+    ];
+    const inactiveClasses = [
+      'border-border-light',
+      'bg-surface-light',
+      'text-gray-700',
+      'dark:border-border-dark',
+      'dark:bg-surface-dark',
+      'dark:text-gray-300',
+    ];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter-btn');
+        buttons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', String(isCurrent));
+          activeClasses.forEach((c) => b.classList.toggle(c, isCurrent));
+          inactiveClasses.forEach((c) => b.classList.toggle(c, !isCurrent));
+        });
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const cats = (card.getAttribute('data-categories') || '').split(',');
+          const show = selected === 'All' || cats.includes(selected);
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visible} of ${total}`;
+        }
+      });
+    });
+
+    // Copy email button
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    if (copyBtn && copyLabel) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || '';
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = copyLabel.textContent;
+          copyLabel.textContent = 'Copied to clipboard!';
+          setTimeout(() => {
+            copyLabel.textContent = original;
+          }, 2000);
+        } catch (_) {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+  })();
+</script>

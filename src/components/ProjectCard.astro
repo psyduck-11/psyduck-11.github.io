@@ -1,0 +1,128 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { data, id } = project;
+const previewSpecs = data.specs.slice(0, 3);
+---
+
+<article
+  data-project-card
+  data-categories={data.categories.join(',')}
+  class="group flex flex-col overflow-hidden rounded-xl border border-border-light bg-surface-light transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-light/50 hover:shadow-md dark:border-border-dark dark:bg-surface-dark dark:hover:border-accent-dark/50"
+>
+  {
+    data.coverImage ? (
+      <a href={`/projects/${id}`} class="relative block aspect-[16/10] overflow-hidden border-b border-border-light dark:border-border-dark">
+        <img
+          src={data.coverImage}
+          alt={data.title}
+          loading="lazy"
+          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+        <div class="absolute left-3 top-3 flex items-center gap-2">
+          <span class="rounded bg-gray-900/80 px-2 py-0.5 font-mono text-[11px] font-medium text-white backdrop-blur-sm">
+            {data.idCode}
+          </span>
+          <StatusBadge status={data.status} />
+        </div>
+      </a>
+    ) : (
+      /* Spec-Sheet Blueprint Header when no cover image is provided */
+      <a
+        href={`/projects/${id}`}
+        class="bg-spec-grid relative flex flex-col justify-between gap-4 border-b border-border-light p-5 dark:border-border-dark"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-semibold text-accent-light dark:text-accent-dark">
+              {data.idCode}
+            </span>
+            <span class="text-xs text-gray-400">/</span>
+            <span class="font-mono text-[11px] text-gray-500 dark:text-gray-400">
+              {data.timeframe}
+            </span>
+          </div>
+          <StatusBadge status={data.status} />
+        </div>
+
+        <dl class="grid grid-cols-1 gap-2 rounded-lg border border-border-light/90 bg-surface-light/90 p-3 backdrop-blur-[2px] dark:border-border-dark/90 dark:bg-canvas-dark/80">
+          {previewSpecs.map((spec) => (
+            <div class="flex items-baseline justify-between gap-3 text-xs">
+              <dt class="shrink-0 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                {spec.label}
+              </dt>
+              <dd class="truncate text-right font-medium text-gray-800 dark:text-gray-200">
+                {spec.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          {data.cadModel && (
+            <span class="inline-flex items-center gap-1 rounded border border-accent-light/30 bg-accent-light/10 px-2 py-0.5 text-accent-light dark:border-accent-dark/30 dark:bg-accent-dark/10 dark:text-accent-dark">
+              3D CAD Viewer
+            </span>
+          )}
+          {data.repoUrl && (
+            <span class="inline-flex items-center gap-1 rounded border border-border-light bg-surface-light px-2 py-0.5 dark:border-border-dark dark:bg-surface-dark">
+              GitHub Repo
+            </span>
+          )}
+        </div>
+      </a>
+    )
+  }
+
+  <div class="flex flex-1 flex-col justify-between p-5">
+    <div>
+      <div class="mb-2 flex flex-wrap gap-1.5">
+        {
+          data.categories.map((cat) => (
+            <span class="rounded bg-gray-100 px-2 py-0.5 font-mono text-[11px] text-gray-600 dark:bg-gray-800/80 dark:text-gray-300">
+              {cat}
+            </span>
+          ))
+        }
+      </div>
+
+      <h3 class="text-lg font-semibold text-gray-900 transition-colors group-hover:text-accent-light dark:text-gray-100 dark:group-hover:text-accent-dark">
+        <a href={`/projects/${id}`}>{data.title}</a>
+      </h3>
+
+      <p class="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+        {data.summary}
+      </p>
+    </div>
+
+    <div class="mt-5 flex items-center justify-between border-t border-border-light/70 pt-4 dark:border-border-dark/70">
+      <a
+        href={`/projects/${id}`}
+        class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent-light hover:underline dark:text-accent-dark"
+      >
+        Read Spec &amp; Notes
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+
+      {
+        data.repoUrl && (
+          <a
+            href={data.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 font-mono text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+          >
+            GitHub
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>
