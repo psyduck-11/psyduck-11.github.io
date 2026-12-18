@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const htmlPath = path.join(rootDir, 'resume', 'resume.html');
 const pdfPath = path.join(rootDir, 'public', 'resume.pdf');
+const namedPdfPath = path.join(rootDir, 'resume', 'Nguyen_Anh_Duc_Resume.pdf');
 
 const candidates = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -45,5 +46,7 @@ if (!fs.existsSync(pdfPath) || fs.statSync(pdfPath).size === 0) {
   process.exit(1);
 }
 
+fs.copyFileSync(pdfPath, namedPdfPath);
 const bytes = fs.statSync(pdfPath).size;
 console.log(`Generated ${pdfPath} (${bytes} bytes) using ${path.basename(browser)}`);
+console.log(`Exported  ${namedPdfPath} (${bytes} bytes)`);
