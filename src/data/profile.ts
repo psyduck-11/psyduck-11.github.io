@@ -49,6 +49,12 @@ export const profile = {
     standing: 'Sophomore',
     expectedGraduation: '2029',
     location: 'Hanoi, Vietnam',
+    honors: [
+      {
+        title: 'Vietnam Government Scholarship for Key Engineering & Strategic Technologies',
+        detail: 'Decree No. 179/2026/NĐ-CP · Academic Year 2026–2027',
+      },
+    ],
   },
 
   links: {
